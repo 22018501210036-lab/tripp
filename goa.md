@@ -1,0 +1,3 @@
+manali
+goa
+north goa
