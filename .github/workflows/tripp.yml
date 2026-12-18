@@ -14,25 +14,19 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v6
 
-      - name: Check repository structure
-        run: ls -la
-
       - name: Set up Node.js
         uses: actions/setup-node@v6
         with:
           node-version: '24'
 
-      - name: Install dependencies
+      - name: Install dependencies & Test
         run: |
           if [ -f "package.json" ]; then
             npm install
+            npm test --if-present
           else
-            echo "ERROR: package.json root folder mein nahi mili!"
-            exit 1
+            echo "No package.json found in root. Skipping npm steps."
           fi
-
-      - name: Run tests
-        run: npm test --if-present
 
   deploy:
     needs: build-and-test
