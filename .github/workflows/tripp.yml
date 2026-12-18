@@ -21,13 +21,8 @@ jobs:
 
       - name: Install dependencies & Test
         run: |
-          if [ -f "package.json" ]; then
             npm install
-            npm test --if-present
-          else
-            echo "No package.json found in root. Skipping npm steps."
-          fi
-
+            npm test
   deploy:
     needs: build-and-test
     runs-on: ubuntu-latest
